@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotionPref } from '../hooks/useMedia';
 import { useTrackProgress } from '../hooks/sectionProgress';
 
 /**
@@ -9,13 +10,21 @@ import { useTrackProgress } from '../hooks/sectionProgress';
 export default function Scene({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   useTrackProgress(id, ref);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.55'] });
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
+  const reduced = useReducedMotionPref();
 
   return (
-    <motion.section id={id} ref={ref} style={{ opacity, scale }} className={`relative scroll-mt-16 py-16 sm:py-24 ${className}`}>
-      {children}
+<motion.section
+  id={id}
+  ref={ref}
+  initial={reduced ? false : { opacity: 0.4, y: 24 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 'some' }}
+  transition={{
+    duration: reduced ? 0 : 0.65,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className={`relative scroll-mt-16 py-16 sm:py-24 ${className}`}
+>      {children}
     </motion.section>
   );
 }

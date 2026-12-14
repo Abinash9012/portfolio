@@ -127,7 +127,7 @@ export function SectionHeading({ kicker, title, aside }: { kicker: string; title
 }
 
 /** Lightweight drifting dust particles on a canvas — pauses when off screen. */
-export function Particles({ count = 46, color = '255,90,110', className = '' }: { count?: number; color?: string; className?: string }) {
+export function Particles({ count = 46, color = '0,217,255', className = '' }: { count?: number; color?: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotionPref();
 
@@ -153,7 +153,7 @@ export function Particles({ count = 46, color = '255,90,110', className = '' }: 
     const dots = Array.from({ length: count }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 1.6 + 0.3,
+      r: Math.random() * 1.8 + 0.6,
       vx: (Math.random() - 0.5) * 0.00012,
       vy: -Math.random() * 0.00028 - 0.00006,
       a: Math.random() * 0.6 + 0.15,
@@ -180,9 +180,34 @@ export function Particles({ count = 46, color = '255,90,110', className = '' }: 
         const alpha = d.a * (0.6 + 0.4 * Math.sin(d.tw));
         ctx.beginPath();
         ctx.fillStyle = `rgba(${color},${alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = `rgba(${color},0.7)`;
         ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
+
+for (let i = 0; i < dots.length; i++) {
+  for (let j = i + 1; j < dots.length; j++) {
+    const a = dots[i];
+    const b = dots[j];
+
+    const dx = (a.x - b.x) * w;
+    const dy = (a.y - b.y) * h;
+    const distance = Math.hypot(dx, dy);
+    const maxDistance = 150;
+
+    if (distance < maxDistance) {
+      ctx.beginPath();
+      ctx.strokeStyle =
+        `rgba(${color},${0.25 * (1 - distance / maxDistance)})`;
+      ctx.lineWidth = 0.7;
+      ctx.moveTo(a.x * w, a.y * h);
+      ctx.lineTo(b.x * w, b.y * h);
+      ctx.stroke();
+    }
+  }
+}
       raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([entry]) => {

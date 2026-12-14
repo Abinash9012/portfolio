@@ -55,7 +55,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#030B1A]/90 backdrop-blur-xl"
+      className="as-navbar fixed inset-x-0 top-0 z-50"
       animate={{ y: hidden ? '-100%' : '0%' }}
       transition={{ duration: 0.45, ease: EASE }}
     >
@@ -178,7 +178,7 @@ className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${ac
 
 function NavLink({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`relative text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
+    <button type="button" onClick={onClick} className={`as-nav-link relative text-[13px] font-medium transition-colors duration-300 ${active ? 'text-[#00D9FF]' : 'text-mist hover:text-[#00D9FF]'}`}>
       {label}
 
 {active && (

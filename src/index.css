@@ -156,3 +156,222 @@ a:focus-visible {
     display: none;
   }
 }
+/* AS — Cinematic Ambient Background */
+
+body {
+  isolation: isolate;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 25%,
+      rgba(8, 120, 249, 0.14),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(0, 217, 255, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(155, 109, 255, 0.08),
+      transparent 50%
+    );
+
+  animation: as-ambient 18s ease-in-out infinite alternate;
+}
+
+@keyframes as-ambient {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.03);
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+/* AS — Premium Project Cards */
+
+.as-project-card {
+  transition: filter 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .as-project-card:hover {
+    filter: drop-shadow(0 0 14px rgba(0, 217, 255, 0.22));
+  }
+}
+
+.as-project-card:focus-within {
+  filter: drop-shadow(0 0 12px rgba(0, 217, 255, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-project-card,
+  .as-project-card * {
+    transition-duration: 0s !important;
+  }
+}
+/* AS — Premium Navigation */
+
+.as-navbar {
+  background: rgba(3, 11, 26, 0.82);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(0, 217, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.as-nav-link {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.as-nav-link:hover {
+  text-shadow: 0 0 12px rgba(0, 217, 255, 0.45);
+}
+
+.as-navbar button:focus-visible {
+  outline: 2px solid #00D9FF;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-nav-link {
+    transition: none;
+  }
+}
+/* AS — Premium Button Interactions */
+
+.as-premium-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    scale 0.15s ease;
+}
+
+.as-premium-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .as-premium-btn:hover {
+    box-shadow:
+      0 0 15px rgba(0, 217, 255, 0.25),
+      0 0 35px rgba(8, 120, 249, 0.15);
+  }
+
+  .as-premium-btn:hover::before {
+    transform: translateX(120%);
+  }
+}
+
+.as-premium-btn:active {
+  scale: 0.96;
+}
+
+.as-premium-btn:focus-visible {
+  outline: 2px solid #00D9FF;
+  outline-offset: 5px;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-premium-btn,
+  .as-premium-btn::before {
+    transition: none;
+  }
+
+  .as-premium-btn::before {
+    display: none;
+  }
+
+  .as-premium-btn:active {
+    scale: 1;
+  }
+}
+/* AS — Premium Scrollbar */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #0878F9 #030B1A;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030B1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #0878F9,
+    #00D9FF
+  );
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D9FF;
+}
+
+::-webkit-scrollbar-corner {
+  background: #030B1A;
+}
+/* AS — Smooth Navigation */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

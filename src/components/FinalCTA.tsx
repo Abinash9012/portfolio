@@ -66,7 +66,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
                 target={c.href.startsWith('http') ? '_blank' : undefined}
                 rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
                 data-cursor={c.cursor}
-                className={`flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
+                className={`as-premium-btn flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
   c.primary
     ? 'bg-[#0878F9] text-white shadow-[0_0_40px_rgba(8,120,249,0.35)] hover:bg-[#00D9FF] hover:text-[#030B1A]'
     : 'border border-[#00D9FF]/30 text-bone hover:border-[#00D9FF] hover:bg-[#0878F9]/10 hover:text-[#00D9FF]'
