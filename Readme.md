@@ -34,4 +34,4 @@ The content is focused on networking and systems skills; programming-language sk
 
 ## Resume
 
-Place your current PDF resume at `public/assets/Abinash_Sarangi_Resume.pdf` to enable the resume link.
+Place your current PDF resume at `public/assets/Resume.pdf` to enable the resume link.
