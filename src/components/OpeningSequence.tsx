@@ -37,7 +37,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[120] overflow-hidden bg-black"
+      className="fixed inset-0 z-[120] overflow-hidden bg-[#030B1A]"
       exit={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
       transition={{ duration: 0.9, ease: EASE }}
       role="dialog"
@@ -62,12 +62,31 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
         {beat === 1 && (
           <motion.div
             key="studio"
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, filter: 'blur(6px)' }}
             transition={{ duration: 0.6 }}
           >
+            <motion.img
+            src="/assets/as-logo.svg"
+            alt="AS Logo"
+            className="as-opening-logo w-28 sm:w-40"
+            initial={reduced ? false : {
+              opacity: 0,
+              scale: 0.75,
+              filter: 'blur(12px)',
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              filter: 'blur(0px)',
+            }}
+            transition={{
+              duration: reduced ? 0 : 1.1,
+              ease: EASE,
+            }}
+/>
             <motion.p
               className="font-sans text-xs font-semibold text-mist sm:text-sm"
               initial={{ letterSpacing: '0.2em', opacity: 0 }}

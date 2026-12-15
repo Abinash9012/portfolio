@@ -7,12 +7,18 @@ export function ProfileAvatar({ id, size = 'lg' }: { id: ProfileId; size?: 'sm' 
   const p = viewerProfiles.find((v) => v.id === id)!;
   const box = size === 'lg' ? 'h-24 w-24 sm:h-32 sm:w-32 md:h-36 md:w-36 rounded-xl' : 'h-8 w-8 rounded-md';
   if (id === 'abinash') {
-    return (
-      <span className={`relative block overflow-hidden ${box}`} style={{ background: 'radial-gradient(circle at 50% 30%, #7a0f24, #1a0509)' }}>
-        <span className="font-display text-5xl text-white/90">ABS</span>
-      </span>
-    );
-  }
+  return (
+    <span
+      className={`as-profile-avatar relative flex items-center justify-center overflow-hidden ${box}`}
+    >
+      <img
+        src="/assets/as-logo.svg"
+        alt="Abinash Sarangi"
+        className="h-[70%] w-[80%] object-contain"
+      />
+    </span>
+  );
+}
   const glyph = id === 'recruiter' ? 'R' : id === 'networking' ? '↔' : '⌁';
   return (
     <span
@@ -43,7 +49,7 @@ export default function ProfileSelector({ onPick }: { onPick: (id: ProfileId) =>
       role="dialog"
       aria-label="Who's watching?"
     >
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(229,19,43,0.14),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(8,120,249,0.22),transparent_70%)]" />
       <motion.h2
         className="relative mb-10 text-center font-sans text-3xl font-medium tracking-tight text-bone sm:text-5xl"
         initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
@@ -64,7 +70,7 @@ export default function ProfileSelector({ onPick }: { onPick: (id: ProfileId) =>
               <span className="relative rounded-xl ring-2 ring-transparent transition duration-300 group-hover:scale-105 group-hover:ring-bone group-focus-visible:ring-bone">
                 <ProfileAvatar id={p.id} />
                 {p.id === 'abinash' && (
-                  <span className="absolute -right-2 -top-2 rounded-full bg-crimson px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-white">MAIN</span>
+                  <span className="absolute -right-2 -top-2 rounded-full bg-[#0878F9] px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-white">MAIN</span>
                 )}
               </span>
               <span className="font-sans text-sm font-medium text-mist transition group-hover:text-bone sm:text-base">{p.name}</span>

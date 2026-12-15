@@ -21,7 +21,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     if (phase !== 'zoom') return;
-    const t = window.setTimeout(() => setPhase('reel'), 1700);
+    const t = window.setTimeout(() => setPhase('reel'), 2200);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -92,23 +92,55 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-label="Intro highlight reel"
     >
-      {/* Zoom into the portrait */}
-      <motion.div
-        className="absolute inset-0 flex items-end justify-center"
-        initial={{ scale: 1, opacity: 1 }}
-        animate={phase === 'zoom' ? { scale: [1, 1.08, 2.6], opacity: [0.9, 1, 0] } : { opacity: 0.1, scale: 1.25, filter: 'blur(4px)' }}
-        transition={{ duration: phase === 'zoom' ? 1.7 : 1.2, ease: [0.7, 0, 0.2, 1], times: phase === 'zoom' ? [0, 0.3, 1] : undefined }}
-        style={{ transformOrigin: '50% 30%' }}
+{/* AS Cinematic Logo Reveal */}
+<AnimatePresence>
+  {phase === 'zoom' && (
+    <motion.div
+      key="as-logo-reveal"
+      className="absolute inset-0 z-10 flex flex-col items-center justify-center"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, scale: 1.15 }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.img
+        src="/assets/as-logo.svg"
+        alt="AS Logo"
+        className="as-intro-logo w-36 sm:w-56"
+        initial={{
+          opacity: 0,
+          scale: 0.65,
+          filter: 'blur(15px)',
+        }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          filter: 'blur(0px)',
+        }}
+        transition={{ duration: 1, ease: EASE }}
+      />
+
+      <motion.h1
+        className="mt-6 text-center text-2xl font-bold tracking-[0.25em] text-bone sm:text-4xl"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.6 }}
       >
-        <img
-          src={profile.portrait.src}
-          srcSet={profile.portrait.srcSet}
-          sizes="100vw"
-          alt=""
-          className="h-[88vh] w-auto max-w-none object-contain [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
-        />
-      </motion.div>
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(120,10,25,0.35),transparent_70%)]" />
+        ABINASH SARANGI
+      </motion.h1>
+
+      <motion.p
+        className="mt-4 text-center text-xs font-semibold tracking-[0.3em] text-[#00D9FF] sm:text-sm"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.6 }}
+      >
+        BUILD · SECURE · CONNECT
+      </motion.p>
+    </motion.div>
+  )}
+</AnimatePresence>
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(8,120,249,0.25),transparent_70%)]" />
 
       {/* progress bars */}
       {phase !== 'zoom' && (

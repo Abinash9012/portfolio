@@ -251,53 +251,11 @@ export function ProjectArt({
 export function SeriesMark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg
-        viewBox="0 0 40 40"
-        className="h-8 w-8 shrink-0"
-        aria-label="AS logo"
-        role="img"
-      >
-        <defs>
-          <linearGradient
-            id="as-brand-gradient"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-          >
-            <stop offset="0%" stopColor="#00D9FF" />
-            <stop offset="100%" stopColor="#0878F9" />
-          </linearGradient>
-        </defs>
-
-        <rect
-          x="1"
-          y="1"
-          width="38"
-          height="38"
-          rx="10"
-          fill="#07152D"
-          stroke="#0878F9"
-          strokeOpacity="0.65"
-        />
-
-        <path
-          d="M7 27 L15 11 L23 27 M10 21 H20"
-          fill="none"
-          stroke="url(#as-brand-gradient)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        <path
-          d="M31 13 C28 10 23 12 23 16 C23 20 31 19 31 24 C31 29 25 30 22 26"
-          fill="none"
-          stroke="#00D9FF"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-      </svg>
+      <img
+    src="/assets/as-logo.svg"
+    alt="AS logo"
+    className="as-brand-logo h-9 w-[52px] shrink-0 object-contain"
+    />
 
       <span className="flex flex-col justify-center leading-none">
         <span className="font-sans text-[0.78em] font-bold tracking-[0.16em] text-bone">
