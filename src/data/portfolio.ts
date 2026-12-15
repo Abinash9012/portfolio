@@ -112,7 +112,15 @@ export type ProjectGalleryImage = {
   src: string;
   caption: string;
 };
-
+export type NetworkArchitecture = {
+  environment: string;
+  design: string;
+  status: string;
+  technologies: {
+    name: string;
+    purpose: string;
+  }[];
+};
 export type Project = {
   id: string;
   title: string;
@@ -126,6 +134,7 @@ export type Project = {
   github?: string;
   image?: string;
   gallery?: ProjectGalleryImage[];
+  architecture?: NetworkArchitecture;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
 };
@@ -133,6 +142,25 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'ccn-campus-network',
+    architecture: {
+  environment: 'Cisco Packet Tracer',
+  design: 'Multi-Campus Network',
+  status: 'Documented Simulation',
+  technologies: [
+    {
+      name: 'Routing & Switching',
+      purpose: 'Communication between network segments',
+    },
+    {
+      name: 'VLANs',
+      purpose: 'Logical network segmentation',
+    },
+    {
+      name: 'Campus Architecture',
+      purpose: 'Main campus and sub-campus connectivity',
+    },
+  ],
+},
     title: 'CCN Campus Network Design Project',
     year: 'Add year',
     genre: 'Campus Networking • Cisco Packet Tracer',
@@ -186,6 +214,41 @@ export const projects: Project[] = [
 
   {
     id: 'multi-site-enterprise',
+    architecture: {
+  environment: 'Cisco Packet Tracer',
+  design: 'HQ–Branch Enterprise Network',
+  status: 'Configured Simulation',
+  technologies: [
+    {
+      name: 'VLANs',
+      purpose: 'Departmental network segmentation',
+    },
+    {
+      name: 'Inter-VLAN Routing',
+      purpose: 'Communication between VLANs',
+    },
+    {
+      name: 'OSPF',
+      purpose: 'Dynamic routing between networks',
+    },
+    {
+      name: 'DHCP',
+      purpose: 'Automatic IP address allocation',
+    },
+    {
+      name: 'SSH',
+      purpose: 'Secure remote device management',
+    },
+    {
+      name: 'ACL',
+      purpose: 'Network traffic filtering',
+    },
+    {
+      name: 'PAT',
+      purpose: 'IP address translation',
+    },
+  ],
+},
     title: 'Multi-Site Enterprise Network Simulation',
     year: 'Add year',
     genre: 'Enterprise Networking • Cisco Packet Tracer',
@@ -231,6 +294,25 @@ export const projects: Project[] = [
 
   {
     id: 'five-floor-enterprise',
+    architecture: {
+  environment: 'Cisco Packet Tracer',
+  design: 'Multi-Floor Enterprise Network',
+  status: 'Network Design Plan',
+  technologies: [
+    {
+      name: 'VLANs',
+      purpose: 'Departmental segmentation',
+    },
+    {
+      name: 'DHCP',
+      purpose: 'Automatic IP address allocation',
+    },
+    {
+      name: 'Network Architecture',
+      purpose: 'Structured five-floor connectivity',
+    },
+  ],
+},
     title: '5-Floor Enterprise Network Architecture',
     year: 'Add year',
     genre: 'Enterprise Network Design • Cisco Packet Tracer',

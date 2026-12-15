@@ -4,7 +4,9 @@ import { projects, type Project } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
 import { EASE, Magnetic } from './fx';
 import { ProjectArt } from './Poster';
-
+import NetworkTopology from './NetworkTopology';
+import NetworkTerminal from './NetworkTerminal';
+import ProjectGallery from './ProjectGallery';
 const block = {
   hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: EASE } },
@@ -164,7 +166,100 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                 </motion.section>
               </div>
             </div>
+            {/* Interactive Network Topology */}
+            <motion.section variants={block} className="mt-12">
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#00D9FF]">
+                Interactive Network Topology
+              </h3>
 
+              <NetworkTopology
+                key={project.id}
+                project={project}
+              />
+            </motion.section>
+            {/* Technical Architecture */}
+            {project.architecture && (
+              <motion.section variants={block} className="mt-12">
+                <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#00D9FF]">
+                  Technical Architecture
+                </h3>
+
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {[
+                    {
+                      label: 'Environment',
+                      value: project.architecture.environment,
+                    },
+                    {
+                      label: 'Network Design',
+                      value: project.architecture.design,
+                    },
+                    {
+                      label: 'Implementation Status',
+                      value: project.architecture.status,
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="as-architecture-card"
+                    >
+                      <p className="text-xs text-mist">
+                        {item.label}
+                      </p>
+
+                      <p className="mt-2 text-sm font-semibold text-bone">
+                        {item.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <h4 className="mb-4 mt-8 text-sm font-semibold text-bone">
+                  Technologies & Their Roles
+                </h4>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {project.architecture.technologies.map((tech) => (
+                    <div
+                      key={tech.name}
+                      className="as-architecture-card"
+                    >
+                      <p className="font-semibold text-[#00D9FF]">
+                        {tech.name}
+                      </p>
+
+                      <p className="mt-2 text-sm leading-relaxed text-mist">
+                        {tech.purpose}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.section>
+            )}
+            {/* Cisco IOS Command Explorer */}
+            <motion.section variants={block} className="mt-12">
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#00D9FF]">
+                Configuration & Verification
+              </h3>
+
+              <NetworkTerminal
+                key={project.id}
+                project={project}
+              />
+            </motion.section>
+            {/* Original Packet Tracer Screenshots */}
+{project.gallery && project.gallery.length > 0 && (
+  <motion.section variants={block} className="mt-12">
+    <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-[#00D9FF]">
+      Project Screenshot Gallery
+    </h3>
+
+    <ProjectGallery
+      key={project.id}
+      project={project}
+    />
+        </motion.section>
+      )}
             {/* more like this */}
             <motion.section variants={block} className="mt-14 border-t border-white/10 pt-8">
               <h3 className="mb-4 font-sans text-lg font-semibold text-bone">More Projects</h3>
