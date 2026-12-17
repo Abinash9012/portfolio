@@ -6,3 +6,11 @@ dist/
 .env
 .env.*
 !.env.example
+# AS — Private personal documents
+/private/
+/public/assets/certificates/
+/public/assets/documents/
+/public/assets/resume/
+/public/**/*.pdf
+/public/**/*.doc
+/public/**/*.docx

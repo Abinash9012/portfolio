@@ -14,15 +14,16 @@ import Seasons from './components/Seasons';
 import Originals from './components/Originals';
 import TopPicks from './components/TopPicks';
 import Skills from './components/Skills';
-import Achievements from './components/Achievements';
-import ResumeSection from './components/ResumeViewer';
+import CredentialCards from './components/CredentialCards';
+import CredentialTimeline from './components/CredentialTimeline';
+import ProfessionalProfile from './components/ProfessionalProfile';
+import { SectionHeading } from './components/fx';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
-const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 type Stage = 'opening' | 'profiles' | 'home';
 
@@ -42,7 +43,7 @@ function Series() {
   const [profileId, setProfileId] = useState<ProfileId>('abinash');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
+
   const [toast, setToast] = useState<string | null>(null);
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
@@ -82,7 +83,6 @@ function Series() {
 
   const closeIntro = useCallback(() => setPlaying(false), []);
   const closeProject = useCallback(() => setProject(null), []);
-  const closeResume = useCallback(() => setResumeOpen(false), []);
 
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
@@ -90,8 +90,26 @@ function Series() {
     originals: <Originals onOpen={setProject} />,
     picks: <TopPicks />,
     skills: <Skills />,
-    moments: <Achievements />,
-    story: <ResumeSection onView={() => setResumeOpen(true)} />,
+    moments: (
+  <>
+    <SectionHeading
+      kicker="PROFESSIONAL DEVELOPMENT"
+      title="Education & Credentials"
+      aside={
+        <p className="max-w-xs text-sm text-mist">
+          Academic qualifications, technical training
+          and continuous professional learning.
+        </p>
+      }
+    />
+
+<div className="gutter">
+  <CredentialCards />
+  <CredentialTimeline />
+</div>
+  </>
+),
+story: <ProfessionalProfile />,
   };
 
   return (
@@ -108,7 +126,11 @@ function Series() {
         <motion.div initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, ease: EASE }}>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
           <main>
-            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} profileId={profileId} />
+            <Hero
+  key={`hero-${profileId}`}
+  onPlay={() => setPlaying(true)}
+  profileId={profileId}
+/>
             <ContinueWatching order={order} />
             {order.map((id) => (
               <Scene key={id} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
@@ -123,7 +145,6 @@ function Series() {
       <Suspense fallback={null}>
         <AnimatePresence>{playing && <PlayIntro key="intro" onClose={closeIntro} />}</AnimatePresence>
         <AnimatePresence>{project && <ProjectModal key="project" project={project} onClose={closeProject} onSwitch={setProject} />}</AnimatePresence>
-        <AnimatePresence>{resumeOpen && <ResumeModal key="resume" onClose={closeResume} />}</AnimatePresence>
       </Suspense>
 
       <AnimatePresence>

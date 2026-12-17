@@ -64,9 +64,6 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/abinash-sarangi-b8443b252',
     github: 'https://github.com/Abinash9012',
   },
-
-  resumePdf: '/assets/Abinash_Sarangi_Resume.pdf',
-
   portrait: {
     src: '/assets/network-portrait.png',
     srcSet: '/assets/network-portrait.png',
@@ -398,7 +395,7 @@ export type Certification = {
 export const certifications: Certification[] = [
   {
     issuer: 'CTTC, Bhubaneswar',
-    name: 'CCNA Training — completed; certificate link to be added',
+    name: 'CCNA Training — Completed',
     link: '#',
   },
   {
@@ -739,7 +736,7 @@ export const viewerProfiles: {
   {
     id: 'recruiter',
     name: 'Recruiter',
-    blurb: 'Resume, training & skills first',
+    blurb: 'Professional profile, training & skills first',
     color: '#4cc9ff',
     order: ['story', 'moments', 'skills', 'about', 'journey', 'originals', 'picks'],
   },
@@ -800,9 +797,9 @@ export const sectionMeta: Record<
     palette: crimson,
   },
   story: {
-    nav: 'Resume',
-    card: 'The Full Story',
-    meta: 'Resume • Profile summary',
+    nav: 'Professional Profile',
+    card: 'Professional Profile',
+    meta: 'Career • Qualifications • Technical Focus',
     palette: violet,
   },
 };

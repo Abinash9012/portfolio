@@ -13,12 +13,25 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const blur = useTransform(scrollYProgress, [0, 1], ['blur(16px)', 'blur(0px)']);
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
-  const ctas = [
-    ...(profile.email ? [{ label: 'Contact Me', href: `mailto:${profile.email}?subject=${encodeURIComponent("Let's build something")}`, primary: true, cursor: 'play' }] : []),
-    ...(profile.links.linkedin ? [{ label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link', primary: false }] : []),
-    ...(profile.links.github ? [{ label: 'GitHub', href: profile.links.github, cursor: 'link', primary: false }] : []),
-    ...(profile.email ? [{ label: 'Email', href: `mailto:${profile.email}`, cursor: 'link', primary: false }] : []),
-  ];
+const ctas = [
+  ...(profile.links.linkedin
+    ? [{
+        label: 'Connect on LinkedIn',
+        href: profile.links.linkedin,
+        cursor: 'link',
+        primary: true,
+      }]
+    : []),
+
+  ...(profile.links.github
+    ? [{
+        label: 'Explore GitHub',
+        href: profile.links.github,
+        cursor: 'link',
+        primary: false,
+      }]
+    : []),
+];
 
   return (
     <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
@@ -31,7 +44,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        LET'S CONNECT
+        PROFESSIONAL CONNECTIONS
       </motion.p>
       <motion.h2
         className="relative font-display leading-[0.85] text-bone"
@@ -49,6 +62,12 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
       >
         <p className="font-sans text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{profile.displayName.toUpperCase()}</p>
         <p className="mt-2 text-xs font-semibold tracking-[0.4em] text-mist sm:text-sm">{profile.role.toUpperCase()}</p>
+        <p className="as-contact-description">
+  Open to entry-level opportunities in networking,
+  network infrastructure and system administration.
+  Connect with me through my professional platforms
+  or explore my technical projects.
+</p>
       </motion.div>
 
       <motion.div
@@ -63,8 +82,9 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
             <Magnetic>
               <a
                 href={c.href}
-                target={c.href.startsWith('http') ? '_blank' : undefined}
-                rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
+target="_blank"
+rel="noopener noreferrer"
+referrerPolicy="no-referrer"
                 data-cursor={c.cursor}
                 className={`as-premium-btn flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
   c.primary

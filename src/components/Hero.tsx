@@ -37,11 +37,9 @@ const item = {
 
 export default function Hero({
   onPlay,
-  onResume,
   profileId,
 }: {
   onPlay: () => void;
-  onResume: () => void;
   profileId: ProfileId;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -289,11 +287,11 @@ export default function Hero({
             {profileId === 'recruiter' ? (
               <button
                 type="button"
-                onClick={onResume}
+                onClick={() => scrollTo('#story')}
                 className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
               >
-                <span className="text-lg">⤓</span>
-                View Resume
+<span className="text-lg">↗</span>
+Professional Profile
               </button>
             ) : (
               <button
