@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { skillCategories, skillEvidence, type Skill } from '../data/portfolio';
+import { skillCategories, type Skill } from '../data/portfolio';
+import { skillDetails } from '../data/skillDetails';
+import SkillExplorer from './SkillExplorer';
 import { EASE, SectionHeading } from './fx';
 
 
@@ -16,12 +18,41 @@ const HUES = [
 
 export default function Skills() {
   const [cat, setCat] = useState(0);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
   const category = skillCategories[cat];
   const hue = HUES[cat % HUES.length];
+  const query = search.trim().toLowerCase();
 
+const allSkills = skillCategories.flatMap(
+  (item) => item.skills
+);
+
+const visibleSkills = query
+  ? allSkills.filter((skill) => {
+      const detail = skillDetails[skill.name];
+
+      const searchableText = [
+        skill.name,
+        skill.mono,
+        skill.note,
+        detail?.description,
+        detail?.context,
+        ...(detail?.applications ?? []),
+        ...(detail?.commands ?? []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+
+      return searchableText.includes(query);
+    })
+  : category.skills;
+
+const totalSkills = allSkills.length;
   return (
     <>
-      <SectionHeading kicker="TECHNICAL EXPERTISE" title="Skills & Technologies" aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it shows up across projects and certifications.</p>} />
+      <SectionHeading kicker="TECHNICAL EXPERTISE" title="Skills & Technologies" aside={<p className="max-w-xs text-sm text-mist">Explore technical skills, practical applications, relevant commands and project evidence.</p>} />
 
       <div className="gutter grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
         {/* genre list */}
@@ -32,7 +63,11 @@ export default function Skills() {
               type="button"
               role="tab"
               aria-selected={i === cat}
-              onClick={() => setCat(i)}
+              onClick={() => {
+                setCat(i);
+                setSelectedSkill(null);
+                setSearch('');
+  }}
               className={`group relative shrink-0 rounded-lg px-4 py-3 text-left transition lg:px-5 ${i === cat ? 'text-bone' : 'text-smoke hover:text-bone'}`}
             >
               {i === cat && (
@@ -53,19 +88,141 @@ export default function Skills() {
 
         {/* skill cards */}
         <div className="min-h-[340px]">
+          {/* Technical skill search */}
+<div className="as-skill-search-panel">
+  <div className="as-skill-search">
+
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </svg>
+
+    <input
+      type="search"
+      value={search}
+      placeholder="Search skills, protocols, commands..."
+      aria-label="Search technical skills"
+      onChange={(event) => {
+        setSearch(event.target.value);
+        setSelectedSkill(null);
+      }}
+    />
+
+    {search && (
+      <button
+        type="button"
+        className="as-search-clear"
+        aria-label="Clear skill search"
+        onClick={() => {
+          setSearch('');
+          setSelectedSkill(null);
+        }}
+      >
+        ✕
+      </button>
+    )}
+  </div>
+
+  <div className="as-skill-search-info">
+    <span role="status">
+      {query
+        ? `${visibleSkills.length} matching skills`
+        : `${category.skills.length} skills in ${category.title}`}
+    </span>
+
+    <span>
+      {totalSkills} total skills
+    </span>
+  </div>
+</div>
           <AnimatePresence mode="wait">
-            <motion.div key={category.id} initial="hidden" animate="show" exit="exit" transition={{ staggerChildren: 0.05 }}>
+            <motion.div key={query ? 'search-results' : category.id} initial="hidden" animate="show" exit="exit" transition={{ staggerChildren: 0.05 }}>
               <motion.p
                 className="mb-5 text-sm text-mist"
                 variants={{ hidden: { opacity: 0 }, show: { opacity: 1 }, exit: { opacity: 0 } }}
               >
-                <span className="font-semibold text-bone">{category.title}</span> — {category.subtitle}
+                {query ? (
+  <>
+    <span className="font-semibold text-bone">
+      Search Results
+    </span>
+    {' — '}Across all skill categories
+  </>
+) : (
+  <>
+    <span className="font-semibold text-bone">
+      {category.title}
+    </span>
+    {' — '}{category.subtitle}
+  </>
+)}
               </motion.p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                {category.skills.map((s) => (
-                  <SkillCard key={s.name} skill={s} hue={hue} />
+                {visibleSkills.map((s) => (
+                  <SkillCard
+  key={s.name}
+  skill={s}
+  hue={hue}
+  active={selectedSkill === s.name}
+  onSelect={() =>
+    setSelectedSkill((current) =>
+      current === s.name ? null : s.name
+    )
+  }
+/>
                 ))}
               </div>
+              {/* Empty search results */}
+{visibleSkills.length === 0 && (
+  <div className="as-skill-empty">
+
+    <span
+      className="as-skill-empty-icon"
+      aria-hidden="true"
+    >
+      ?
+    </span>
+
+    <h3 className="text-lg font-semibold text-bone">
+      No matching skills
+    </h3>
+
+    <p className="mt-2 text-sm text-mist">
+      Try searching for a protocol, technology
+      or networking command.
+    </p>
+
+    <button
+      type="button"
+      className="as-skill-reset"
+      onClick={() => {
+        setSearch('');
+        setSelectedSkill(null);
+      }}
+    >
+      Clear Search
+    </button>
+
+  </div>
+)}
+              <AnimatePresence mode="wait">
+  {selectedSkill && (
+    <SkillExplorer
+      key={selectedSkill}
+      skillName={selectedSkill}
+      onClose={() => setSelectedSkill(null)}
+    />
+  )}
+</AnimatePresence>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -74,61 +231,103 @@ export default function Skills() {
   );
 }
 
-function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
-  const [open, setOpen] = useState(false);
-  const evidence = skillEvidence[skill.name];
+function SkillCard({
+  skill,
+  hue,
+  active,
+  onSelect,
+}: {
+  skill: Skill;
+  hue: string;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  const detail = skillDetails[skill.name];
 
   return (
     <motion.button
       type="button"
-      onHoverStart={() => setOpen(true)}
-      onHoverEnd={() => setOpen(false)}
-      onClick={() => setOpen((o) => !o)}
-      aria-expanded={open}
+      onClick={onSelect}
+      aria-pressed={active}
       variants={{
-        hidden: { opacity: 0, y: 24, scale: 0.94, filter: 'blur(6px)' },
-        show: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.55, ease: EASE } },
-        exit: { opacity: 0, y: -12, transition: { duration: 0.2 } },
+        hidden: {
+          opacity: 0,
+          y: 20,
+          scale: 0.96,
+        },
+        show: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: {
+            duration: 0.45,
+            ease: EASE,
+          },
+        },
+        exit: {
+          opacity: 0,
+          y: -10,
+          transition: { duration: 0.2 },
+        },
       }}
-      whileHover={{ y: -6 }}
-      className="group relative flex min-h-[148px] flex-col overflow-hidden rounded-xl bg-ink-2 p-4 text-left ring-1 ring-[#00D9FF]/15 transition-all duration-500 hover:bg-[#0D2142] hover:ring-[#00D9FF]/40"
-      style={{ boxShadow: open ? `0 18px 50px -12px ${hue}55, 0 0 0 1px ${hue}66` : undefined }}
+      className={`as-skill-card ${
+        active ? 'as-skill-card-active' : ''
+      }`}
     >
-      <div
-  aria-hidden
-  className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-40"
-  style={{ background: hue }}
-/>
-      <motion.span
-        className="relative flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl tracking-wide"
-        style={{ background: `${hue}1f`, color: hue, boxShadow: `inset 0 0 0 1px ${hue}55` }}
-        animate={open ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        aria-hidden
+      {/* Ambient glow */}
+      <span
+        aria-hidden="true"
+        className="as-skill-glow"
+        style={{ background: hue }}
+      />
+
+      {/* Technical monogram */}
+      <span
+        className="as-skill-monogram"
+        style={{
+          color: hue,
+          background: `${hue}18`,
+          borderColor: `${hue}40`,
+        }}
+        aria-hidden="true"
       >
         {skill.mono}
-      </motion.span>
-      <span className="relative mt-4 flex items-center gap-2 text-[15px] font-semibold text-bone">
-        {skill.name}
-        {skill.note && (
-          <span className="rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-ink" style={{ background: hue }}>
-            {skill.note}
-          </span>
-        )}
       </span>
-      <AnimatePresence initial={false}>
-        {open && evidence && (
-          <motion.span
-            className="relative mt-2 block text-[11px] leading-snug text-mist"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {evidence.join(' · ')}
-          </motion.span>
-        )}
-      </AnimatePresence>
+
+      {/* Selection indicator */}
+      <span
+        aria-hidden="true"
+        className={`as-skill-indicator ${
+          active ? 'as-skill-indicator-active' : ''
+        }`}
+      />
+
+      {/* Skill name */}
+      <span className="relative mt-4 block text-sm font-semibold text-bone">
+        {skill.name}
+      </span>
+
+      {/* Learning context */}
+      {detail && (
+        <span className="relative mt-2 block text-[11px] leading-relaxed text-mist">
+          {detail.context}
+        </span>
+      )}
+
+      {/* Optional existing note */}
+      {skill.note && (
+        <span className="relative mt-2 text-[10px] uppercase tracking-wider text-[#80CFFF]">
+          {skill.note}
+        </span>
+      )}
+
+      {/* Explore indicator */}
+      <span className="as-skill-action">
+        {active ? 'Selected' : 'Explore skill'}
+        <span aria-hidden="true">
+          {active ? '✓' : '→'}
+        </span>
+      </span>
     </motion.button>
   );
 }

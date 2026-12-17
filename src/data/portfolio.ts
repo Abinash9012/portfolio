@@ -440,6 +440,12 @@ export const skillCategories: SkillCategory[] = [
       { name: 'DHCP', mono: 'DH' },
       { name: 'DNS', mono: 'DN' },
       { name: 'FTP', mono: 'FT' },
+      { name: 'OSPF', mono: 'OSPF' },
+      { name: 'STP / RSTP', mono: 'STP' },
+      { name: 'EtherChannel', mono: 'EC' },
+      { name: 'HSRP', mono: 'HSRP' },
+      { name: 'Inter-VLAN Routing', mono: 'IVR' },
+      { name: 'Subnetting', mono: 'SUB' },
     ],
   },
   {
@@ -473,6 +479,8 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Cisco Packet Tracer', mono: 'PT' },
       { name: 'PuTTY', mono: 'Pu' },
+      { name: 'EVE-NG', mono: 'EVE' },
+      { name: 'VMware Workstation', mono: 'VM' },
       { name: 'Google Cloud Basics', mono: 'GC', note: 'Basic' },
     ],
   },
